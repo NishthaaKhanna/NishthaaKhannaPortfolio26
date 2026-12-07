@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#A58A78">
+  <meta name="description" content="Children's Book Design — a journey into a playful Jurassic world through story, character and illustration.">
+  <title>Children's Book Design — Portfolio 2026</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cherish&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --brown: #49352D;
+      --cream: #F5F0E8;
+      --paper: #FBF9F5;
+      --taupe: #A58A78;
+      --black: #000000;
+      --white: #FFFFFF;
+      --green: #657C40;
+      --blue: #23A7C5;
+      --ease: cubic-bezier(.22,.61,.36,1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+    }
+
+    body {
+      margin: 0;
+      color: var(--brown);
+      background: var(--paper);
+      font-family: "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* The masthead is intentionally identical in dimensions and styling
+       to the Editorial Ads / Magazine Spreads pages. */
+    .masthead {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: clamp(6.5rem, 12vw, 9.75rem);
+      width: 100%;
+      padding: 2.5rem 1rem 1.35rem;
+      overflow: hidden;
+      background: var(--taupe);
+    }
+
+    .portfolio-link {
+      position: absolute;
+      top: clamp(1rem, 1.8vw, 1.55rem);
+      left: clamp(1.25rem, 7vw, 7.5rem);
+      z-index: 2;
+      color: var(--paper);
+      font-size: .62rem;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .portfolio-link:hover {
+      opacity: .75;
+      transform: translateY(-2px);
+    }
+
+    .masthead-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      margin: .6rem 0 0;
+      color: var(--paper);
+      font-family: "DM Serif Display", Georgia, serif;
+      font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: .95;
+      white-space: nowrap;
+    }
+
+    .masthead-title .serif { font-size: 1em; }
+
+    .masthead-title .script {
+      display: inline-block;
+      margin-left: -.08em;
+      color: var(--brown);
+      font-family: "Cherish", cursive;
+      font-size: 1.12em;
+      font-style: normal;
+      font-weight: 400;
+      letter-spacing: -.035em;
+      transform: translateY(.13em) rotate(-3deg);
+    }
+
+    .top-breath {
+      height: clamp(34px, 6.8vw, 66px);
+      background: var(--paper);
+    }
+
+    .theme-section {
+      background: var(--cream);
+      padding: clamp(25px, 3vw, 40px) 0 clamp(25px, 3.3vw, 44px);
+    }
+
+    .theme-inner {
+      width: min(82.5%, 1160px);
+      margin: 0 auto;
+    }
+
+    .theme-title {
+      margin: 0 0 clamp(16px, 1.8vw, 22px);
+      color: var(--taupe);
+      font-family: "DM Serif Display", Georgia, serif;
+      font-size: clamp(20px, 2vw, 27px);
+      font-weight: 400;
+      line-height: 1.35;
+      letter-spacing: .005em;
+      text-transform: uppercase;
+    }
+
+    .theme-copy {
+      margin: 0 0 13px;
+      color: var(--black);
+      font-size: clamp(9px, .82vw, 11px);
+      line-height: 1.42;
+      letter-spacing: .095em;
+      text-align: justify;
+      font-weight: 400;
+    }
+
+    .theme-copy:last-child { margin-bottom: 0; }
+
+    .theme-copy strong {
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    .green { color: var(--green); }
+    .blue { color: var(--blue); }
+
+    .gallery {
+      width: min(88%, 1240px);
+      margin: 0 auto;
+      padding: clamp(27px, 4vw, 48px) 0 clamp(58px, 7vw, 88px);
+    }
+
+    .gallery-topline,
+    .gallery-bottomline {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .gallery-topline {
+      margin-bottom: clamp(12px, 2vw, 20px);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--brown);
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .back-link:hover {
+      opacity: .68;
+      transform: translateX(-3px);
+    }
+
+    .back-link .circle {
+      width: 17px;
+      height: 17px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      font-size: 12px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .image-figure {
+      margin: 0;
+      min-width: 0;
+      cursor: zoom-in;
+      outline-offset: 5px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity .8s var(--ease),
+        transform .8s var(--ease);
+    }
+
+    .image-figure.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .image-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      box-shadow: 0 5px 13px rgba(73,53,45,.13);
+      transition: transform .55s var(--ease), box-shadow .35s ease;
+    }
+
+    .image-figure:hover img {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(73,53,45,.17);
+    }
+
+    /* Remove shadow only from the central Jurassic book image */
+       .middle-book img,
+       .middle-book:hover img {
+         box-shadow: none;
+      }
+
+    .image-figure figcaption {
+      margin-top: clamp(14px, 1.7vw, 19px);
+      color: var(--brown);
+      font-size: clamp(13px, .75vw, 10px);
+      line-height: 1.55;
+      letter-spacing: .095em;
+    }
+
+    .image-figure figcaption .caption-highlight {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .top-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 6.5%;
+      align-items: start;
+    }
+
+    .middle-book {
+      width: 100%;
+      margin: clamp(57px, 7.5vw, 88px) auto 0;
+    }
+
+    .middle-book img {
+      width: 100%;
+      height: auto;
+    }
+
+    .middle-caption {
+      margin: clamp(18px, 2.2vw, 26px) 0 0;
+      color: var(--brown);
+      text-align: center;
+      font-size: clamp(8px, .75vw, 10px);
+      letter-spacing: .12em;
+    }
+
+    .bottom-row {
+      display: grid;
+      grid-template-columns: .565fr 1fr;
+      gap: 5.8%;
+      align-items: start;
+      margin-top: clamp(54px, 7vw, 82px);
+    }
+
+    .bottom-row .image-figure img {
+      width: 100%;
+      height: auto;
+    }
+
+    .gallery-bottomline {
+      margin-top: clamp(56px, 7.5vw, 92px);
+    }
+
+    /* Hand-drawn child greeting. It is a playful SVG character, not a text label. */
+    .kid-greeting {
+      position: fixed;
+      z-index: 30;
+      right: clamp(10px, 2.2vw, 34px);
+      bottom: clamp(16px, 3.8vh, 40px);
+      width: clamp(112px, 15vw, 205px);
+      height: auto;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(145%);
+      filter: drop-shadow(0 8px 10px rgba(73,53,45,.16));
+      animation: kidEntrance 3.8s cubic-bezier(.22,.61,.36,1) .35s both;
+    }
+
+    .kid-greeting svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* Keep the child's pencil contours soft and rounded, not angular. */
+    .kid-greeting svg path,
+    .kid-greeting svg ellipse,
+    .kid-greeting svg circle {
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .kid-outline {
+      fill: none;
+      stroke: #49352D;
+      stroke-width: 3.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .kid-sketch {
+      fill: none;
+      stroke: #49352D;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: .42;
+    }
+
+    /* Keep the greeting child's head as an unfilled line drawing. */
+    .kid-head path,
+    .kid-head ellipse,
+    .kid-head circle {
+      fill: none !important;
+      stroke: #49352D;
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .wave-arm {
+      transform-box: view-box;
+      transform-origin: 148px 181px;
+      animation: wave .30s ease-in-out .82s 4 alternate;
+    }
+
+    .kid-head {
+      transform-box: view-box;
+      transform-origin: 105px 112px;
+      animation: kidNod .52s ease-in-out .82s 2 alternate;
+    }
+
+    @keyframes kidEntrance {
+      0%   { opacity: 0; transform: translateX(145%) rotate(3deg); }
+      15%  { opacity: 1; transform: translateX(0) rotate(0); }
+      23%  { opacity: 1; transform: translateX(0) rotate(0); }
+      59%  { opacity: 1; transform: translateX(0) rotate(0); }
+      100% { opacity: 0; transform: translateX(145%) rotate(3deg); }
+    }
+
+    @keyframes wave {
+      from { transform: rotate(-14deg); }
+      to   { transform: rotate(17deg); }
+    }
+
+    @keyframes kidNod {
+      from { transform: rotate(-2deg); }
+      to   { transform: rotate(2deg); }
+    }
+
+    /* A restrained full-size viewer for the hand-drawn pages and book spreads. */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 5vh 5vw;
+      background: rgba(31,22,18,.92);
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+      animation: lightboxFade .22s ease both;
+    }
+
+    .lightbox img {
+      max-width: min(90vw, 1300px);
+      max-height: 90vh;
+      object-fit: contain;
+      box-shadow: 0 14px 48px rgba(0,0,0,.35);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 22px;
+      right: 28px;
+      color: var(--paper);
+      font: 300 30px/1 "DM Sans", sans-serif;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+
+    @keyframes lightboxFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (min-width: 1500px) {
+      .theme-inner { width: min(80%, 1240px); }
+    }
+
+    @media (max-width: 760px) {
+      .masthead {
+        min-height: 6.9rem;
+        padding-top: 2.8rem;
+      }
+
+      .portfolio-link {
+        top: .9rem;
+        left: 1.25rem;
+        font-size: .55rem;
+      }
+
+      .masthead-title { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+      .top-breath { height: 28px; }
+
+      .theme-section { padding: 28px 0 32px; }
+      .theme-inner, .gallery { width: min(88%, 620px); }
+
+      .theme-title {
+        margin-bottom: 16px;
+        font-size: 21px;
+      }
+
+      .theme-copy {
+        font-size: 10px;
+        letter-spacing: .065em;
+        line-height: 1.5;
+        text-align: left;
+      }
+
+      .gallery { padding: 30px 0 48px; }
+      .gallery-topline { margin-bottom: 23px; }
+      .top-row { gap: 5%; }
+      .middle-book { margin-top: 48px; }
+      .bottom-row { gap: 5%; margin-top: 48px; }
+      .back-link { font-size: 8px; letter-spacing: .1em; gap: 6px; }
+      .back-link .circle { width: 15px; height: 15px; font-size: 10px; }
+      .gallery-bottomline { margin-top: 48px; }
+
+      .kid-greeting {
+        width: clamp(105px, 28vw, 145px);
+        right: 8px;
+        bottom: 16px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .theme-inner, .gallery { width: 90%; }
+      .theme-copy { font-size: 9px; }
+      .top-row { gap: 4%; }
+      .image-figure figcaption { font-size: 8px; }
+      .middle-book { margin-top: 42px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+      .kid-greeting { display: none; }
+      .image-figure { opacity: 1; transform: none; }
+      .wave-arm, .kid-head { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="masthead">
+    <a class="portfolio-link" href="../index.html#home">PORTFOLIO 2026</a>
+    <h1 class="masthead-title">
+      <span class="serif">CHILDRENS’ BOOK</span>
+      <span class="script">Design</span>
+    </h1>
+  </header>
+
+  <div class="top-breath" aria-hidden="true"></div>
+
+  <section class="theme-section" aria-labelledby="theme-title">
+    <div class="theme-inner">
+      <h2 class="theme-title" id="theme-title">Theme<br>&amp; Style</h2>
+
+      <p class="theme-copy">
+        <strong class="green">Visual Storytelling:</strong>
+        Building a world that feels both <b>ancient and approachable</b> starts with the right guides.
+        For this project, I stepped into the dual role of <b>author and illustrator</b> to create a
+        narrative that balances prehistoric scale with a child’s sense of wonder.
+      </p>
+
+      <p class="theme-copy">
+        <strong class="blue">The Fun Duo:</strong>
+        The heart of the book lies in the bond between <b>Jasper and Janice</b>. Jasper is a prehistoric
+        dragonfly who serves as a living bridge between the present and the past. By designing him as
+        the transport for little Janice, I played with perspective. It allows the young reader to
+        <b>experience the Jurassic world</b> not from a distance but from the sky, riding alongside a tiny hero.
+      </p>
+
+      <p class="theme-copy">
+        <strong class="green">The World Building:</strong>
+        Every inhabitant of this Jurassic landscape was custom designed to feel like part of a unified
+        ecosystem. I avoided the typical, scary depictions of dinosaurs, opting instead for character
+        silhouettes that are distinct and full of personality. The goal was to make the Jurassic feel
+        like a <b>place of discovery</b> rather than a place of danger.
+      </p>
+
+      <p class="theme-copy">
+        <strong class="blue">The Designer’s Perspective:</strong>
+        Creating for the five to eight year old demographic requires a specific balance of
+        <b>vibrant color and clear composition</b>. I focused on bold palettes and rhythmic page layouts
+        to keep the energy high while ensuring the story remains easy to follow. From the initial
+        character sketches of Janice to the final rendering of the titular Jasper, this book is an
+        exercise in creating a world where history and imagination collide.
+      </p>
+    </div>
+  </section>
+
+  <main class="gallery" aria-label="Children's book design process and final pages">
+    <div class="gallery-topline">
+      <a class="back-link" href="editorial-design.html">
+        BACK TO EDITORIAL DESIGN <span class="circle" aria-hidden="true">‹</span>
+      </a>
+    </div>
+
+    <section class="top-row" aria-label="Story planning and Janice character">
+      <figure class="image-figure">
+       <img src="assets/Childrens1.png" alt="">
+        <figcaption>Designing the layout of the book while finalizing the story.</figcaption>
+      </figure>
+
+      <figure class="image-figure">
+       <img src="assets/Childrens2.png" alt="">
+        <figcaption><span class="caption-highlight">Janice-</span> The first mascot of this series</figcaption>
+      </figure>
+    </section>
+
+    <figure class="image-figure middle-book">
+     <img src="assets/Childrens3.png" alt="">
+      <figcaption class="middle-caption">A glimpse into the Jurassic World!</figcaption>
+    </figure>
+
+    <section class="bottom-row" aria-label="Jasper character and book layout sketches">
+      <figure class="image-figure">
+       <img src="assets/Childrens4.png" alt="">
+        <figcaption><span class="caption-highlight">Jasper-</span> The second mascot of this series</figcaption>
+      </figure>
+
+      <figure class="image-figure">
+     <img src="assets/Childrens5.png" alt="">
+      </figure>
+    </section>
+
+    <div class="gallery-bottomline">
+      <a class="back-link" href="editorial-design.html">
+        BACK TO EDITORIAL DESIGN <span class="circle" aria-hidden="true">‹</span>
+      </a>
+    </div>
+  </main>
+
+  <!-- A quick, silent visual greeting: a hand-drawn child waves and exits. -->
+  <div class="kid-greeting" aria-hidden="true">
+    <svg viewBox="0 0 220 340" role="presentation">
+      <g class="kid-head">
+        <!-- Hair silhouette and loose, childlike strokes -->
+        <path d="M62 118 C46 103 45 72 64 51 C77 31 103 25 128 35
+                 C151 41 165 62 159 88 C168 103 165 124 151 137
+                 Q145 144 137 146 L78 144 C64 141 54 133 62 118Z"
+              fill="#49352D" stroke="#49352D" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M66 103 C57 78 71 52 96 47 C116 37 143 51 150 74
+                 C160 95 147 128 133 140 C111 154 80 140 68 123Z"
+              fill="#F1D5BC" stroke="#49352D" stroke-width="3.6" stroke-linejoin="round"/>
+        <path class="kid-sketch" d="M63 77 C72 42 111 33 138 54 M58 91 C48 112 61 137 80 145 M146 61 C166 83 159 113 145 130"/>
+        <path d="M65 83 C75 54 82 51 99 45 C95 58 92 64 85 70
+                 M103 44 C119 38 138 47 147 62 C133 57 125 57 116 62
+                 M144 75 C153 89 151 101 146 109"
+              fill="none" stroke="#49352D" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Ears -->
+        <path d="M62 97 C48 87 47 111 64 117 M150 96 C165 86 166 110 151 119"
+              fill="#F1D5BC" stroke="#49352D" stroke-width="3.4"/>
+
+        <!-- Eyes, brows and nose -->
+        <path d="M80 91 Q89 83 98 90 M119 89 Q128 82 137 89"
+              class="kid-outline"/>
+        <ellipse cx="91" cy="101" rx="4.5" ry="6.2" fill="#49352D"/>
+        <ellipse cx="128" cy="100" rx="4.5" ry="6.2" fill="#49352D"/>
+        <circle cx="92.5" cy="99" r="1.6" fill="#FFFFFF"/>
+        <circle cx="129.5" cy="98" r="1.6" fill="#FFFFFF"/>
+        <path d="M108 105 Q103 114 109 116" class="kid-sketch"/>
+        <ellipse cx="77" cy="116" rx="8" ry="4" fill="#EAA59A" opacity=".55"/>
+        <ellipse cx="140" cy="115" rx="8" ry="4" fill="#EAA59A" opacity=".55"/>
+
+        <!-- Open mouth: a small silent visual greeting -->
+        <path d="M98 124 Q110 116 123 124 Q121 141 109 142 Q98 138 98 124Z"
+              fill="#49352D" stroke="#49352D" stroke-width="2.5"/>
+        <path d="M103 135 Q110 129 118 135 Q114 142 108 141Z"
+              fill="#D77D83" stroke="none"/>
+        <path d="M99 123 Q110 117 122 124" fill="none" stroke="#49352D" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+
+      <!-- Neck and body -->
+      <path d="M101 145 L101 162 Q111 171 122 160 L120 143" fill="#F1D5BC" class="kid-outline"/>
+      <path d="M78 171 Q109 157 142 171 L150 235 Q111 251 72 235Z"
+            fill="#F4C95E" class="kid-outline"/>
+      <path d="M78 185 Q109 193 146 184 M75 202 Q108 210 148 200 M73 219 Q108 227 149 217"
+            fill="none" stroke="#FFF1C5" stroke-width="3.2" stroke-linecap="round"/>
+      <path class="kid-sketch" d="M81 174 Q65 194 74 234 M140 172 Q158 195 149 232"/>
+
+      <!-- Left arm -->
+      <path d="M78 178 Q63 190 54 210 Q50 221 58 225 Q67 227 73 214 L91 190"
+            fill="#F1D5BC" class="kid-outline"/>
+      <path d="M55 215 Q48 224 57 229 M58 213 Q52 225 62 229"
+            class="kid-sketch"/>
+
+      <!-- Waving right arm and hand -->
+      <g class="wave-arm">
+        <path d="M139 176 Q155 165 164 145 Q168 135 176 129"
+              fill="#F1D5BC" class="kid-outline"/>
+        <path d="M167 135 Q160 122 164 109 Q166 102 170 107
+                 Q172 109 173 116 L175 123
+                 L179 102 Q181 94 185 98 Q188 100 187 107
+                 L185 125 L191 111 Q194 105 198 109
+                 Q201 112 198 119 L193 133
+                 Q200 127 205 131 Q210 135 205 141
+                 Q201 147 194 152 Q183 160 173 153Z"
+              fill="#F1D5BC" class="kid-outline"/>
+        <path class="kid-sketch" d="M173 113 Q172 124 178 131 M187 103 Q188 118 184 129 M198 116 Q194 129 188 137"/>
+      </g>
+
+      <!-- Shorts, legs and shoes -->
+      <path d="M75 232 Q108 241 148 231 L145 263 Q130 274 111 262 Q92 276 77 262Z"
+            fill="#81B9C4" class="kid-outline"/>
+      <path d="M111 240 L111 263 M78 247 Q92 252 107 249 M116 250 Q132 254 146 246"
+            class="kid-sketch"/>
+      <path d="M88 264 L86 300 Q86 309 99 310 Q108 308 108 300 L111 264
+               M119 264 L123 299 Q124 309 137 308 Q146 306 143 298 L140 261"
+            fill="#F1D5BC" class="kid-outline"/>
+      <path d="M86 300 Q73 309 78 318 Q92 325 108 316 L108 306
+               M124 301 Q115 310 119 319 Q136 326 150 316 Q151 307 142 302"
+            fill="#E7B98D" class="kid-outline"/>
+      <path class="kid-sketch" d="M80 315 Q92 319 104 313 M121 316 Q135 322 147 314"/>
+      <!-- Little hand-drawn extra contours -->
+      <path d="M69 54 Q77 35 99 32 M131 35 Q155 46 160 66 M74 148 Q87 156 97 152"
+            class="kid-sketch"/>
+    </svg>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lightbox-close" type="button" aria-label="Close image viewer">&times;</button>
+    <img src="" alt="">
+  </div>
+
+  <script>
+    // Reveal the page images as they enter the screen.
+    const figures = document.querySelectorAll(".image-figure");
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+
+      figures.forEach((figure) => revealObserver.observe(figure));
+    } else {
+      figures.forEach((figure) => figure.classList.add("is-visible"));
+    }
+
+    // Click any photograph or book spread to view it larger.
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = lightbox.querySelector("img");
+    const closeButton = lightbox.querySelector(".lightbox-close");
+
+    document.querySelectorAll(".image-figure img").forEach((image) => {
+      image.addEventListener("click", () => {
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.classList.add("open");
+        closeButton.focus();
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightboxImage.src = "";
+    }
+
+    closeButton.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && lightbox.classList.contains("open")) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>

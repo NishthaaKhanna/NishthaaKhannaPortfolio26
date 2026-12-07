@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#A58A78">
+  <title>Editorial Ads | Portfolio 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cherish&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brown: #49352D;
+      --cream: #F5F0E8;
+      --paper: #FBF9F5;
+      --taupe: #A58A78;
+      --black: #000000;
+      --white: #FFFFFF;
+      --ease: cubic-bezier(.22,.61,.36,1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--paper); }
+    body {
+      margin: 0;
+      color: var(--brown);
+      background: var(--paper);
+      font-family: "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .masthead {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: clamp(6.5rem, 12vw, 9.75rem);
+      width: 100%;
+      padding: 2.5rem 1rem 1.35rem;
+      overflow: hidden;
+      background: var(--taupe);
+    }
+    .portfolio-link {
+      position: absolute;
+      top: clamp(1rem, 1.8vw, 1.55rem);
+      left: clamp(1.25rem, 7vw, 7.5rem);
+      z-index: 2;
+      color: var(--paper);
+      font-size: .62rem;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .portfolio-link:hover { opacity: .75; transform: translateY(-2px); }
+    .masthead-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      margin: .6rem 0 0;
+      color: var(--paper);
+      font-family: "DM Serif Display", Georgia, serif;
+      font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: .95;
+      white-space: nowrap;
+    }
+    .masthead-title .serif { font-size: 1em; }
+    .masthead-title .script {
+      display: inline-block;
+      margin-left: -.08em;
+      color: var(--brown);
+      font-family: "Cherish", cursive;
+      font-size: 1.12em;
+      font-style: normal;
+      font-weight: 400;
+      letter-spacing: -.035em;
+      transform: translateY(.13em) rotate(-3deg);
+    }
+    .top-breath { height: clamp(34px, 6.8vw, 66px); background: var(--paper); }
+
+    .concept {
+      background: var(--cream);
+      padding: clamp(30px, 3.7vw, 48px) 0 clamp(34px, 4.3vw, 56px);
+    }
+    .concept-inner {
+      width: min(82.5%, 1160px);
+      margin: 0 auto;
+    }
+    .concept h2 {
+      margin: 0 0 clamp(20px, 2.2vw, 28px);
+      color: var(--taupe);
+      font-family: "DM Serif Display", Georgia, serif;
+      font-size: clamp(21px, 2.15vw, 27px);
+      font-weight: 400;
+      line-height: 1.35;
+      letter-spacing: .005em;
+      text-transform: uppercase;
+    }
+    .concept p {
+      margin: 0 0 15px;
+      color: var(--black);
+      font-size: clamp(10px, .92vw, 12px);
+      line-height: 1.48;
+      letter-spacing: .105em;
+      text-align: justify;
+      font-weight: 400;
+    }
+    .concept p:last-child { margin-bottom: 0; }
+
+    .gallery-block {
+      width: min(82.5%, 1160px);
+      margin: 0 auto;
+      padding: clamp(34px, 4.3vw, 56px) 0 clamp(58px, 7vw, 92px);
+    }
+    .gallery-topline {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: clamp(32px, 4.8vw, 58px);
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--brown);
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      transition: opacity .25s ease, transform .25s ease;
+      white-space: nowrap;
+    }
+    .back-link:hover { opacity: .68; transform: translateX(-3px); }
+    .back-link .circle {
+      width: 17px;
+      height: 17px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      font-size: 12px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+    .image-row {
+      display: grid;
+      align-items: start;
+      gap: clamp(28px, 5.2vw, 72px);
+    }
+    .plum-row { grid-template-columns: 1.566fr 1fr; }
+    .dove-row { grid-template-columns: .737fr 1fr; }
+    .artwork {
+      margin: 0;
+      position: relative;
+      overflow: hidden;
+      background: transparent;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .85s var(--ease), transform .85s var(--ease);
+      cursor: zoom-in;
+      outline-offset: 5px;
+    }
+    .artwork.is-visible { opacity: 1; transform: translateY(0); }
+    .artwork img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      box-shadow: 0 5px 13px rgba(73,53,45,.10);
+      transition: transform .6s var(--ease), box-shadow .35s ease;
+    }
+    .artwork:hover img {
+      transform: scale(1.012);
+      box-shadow: 0 9px 20px rgba(73,53,45,.16);
+    }
+    .gallery-bottomline {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: clamp(38px, 5.5vw, 66px);
+    }
+    .concept.second { margin-top: 0; }
+
+    /* Simple, restrained image viewer */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 5vh 5vw;
+      background: rgba(31,22,18,.92);
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; animation: fadeIn .22s ease both; }
+    .lightbox img {
+      max-width: min(90vw, 1300px);
+      max-height: 90vh;
+      object-fit: contain;
+      box-shadow: 0 14px 48px rgba(0,0,0,.35);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 22px;
+      right: 28px;
+      color: var(--paper);
+      font: 300 30px/1 "DM Sans", sans-serif;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+    @keyframes fadeIn { from {opacity:0} to {opacity:1} }
+
+    @media (min-width: 1500px) {
+      .concept-inner, .gallery-block { width: min(80%, 1240px); }
+    }
+    @media (max-width: 760px) {
+      .masthead { min-height: 6.9rem; padding-top: 2.8rem; }
+      .portfolio-link { top: .9rem; left: 1.25rem; font-size: .55rem; }
+      .masthead-title { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+      .top-breath { height: 28px; }
+      .concept-inner, .gallery-block { width: min(88%, 620px); }
+      .concept { padding: 28px 0 32px; }
+      .concept h2 { margin-bottom: 16px; font-size: 21px; }
+      .concept p { font-size: 10px; letter-spacing: .065em; line-height: 1.5; text-align: left; }
+      .gallery-block { padding: 30px 0 48px; }
+      .gallery-topline { margin-bottom: 26px; }
+      .image-row { gap: 16px; }
+      .plum-row { grid-template-columns: 1.566fr 1fr; }
+      .dove-row { grid-template-columns: .737fr 1fr; }
+      .back-link { font-size: 8px; letter-spacing: .1em; gap: 6px; }
+      .back-link .circle { width: 15px; height: 15px; font-size: 10px; }
+      .gallery-bottomline { margin-top: 32px; }
+    }
+    @media (max-width: 480px) {
+      .concept-inner, .gallery-block { width: 90%; }
+      .concept p { font-size: 9px; }
+      .image-row { gap: 12px; }
+      .plum-row { grid-template-columns: 1.3fr 1fr; }
+      .dove-row { grid-template-columns: .78fr 1fr; }
+      .gallery-topline { margin-bottom: 23px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .artwork { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <a class="portfolio-link" href="../index.html">PORTFOLIO 2026</a>
+    <h1 class="masthead-title"><span class="serif">EDITORIAL</span><span class="script">Ads</span></h1>
+  </header>
+  <div class="top-breath" aria-hidden="true"></div>
+
+  <section class="concept" aria-labelledby="plum-concept-title">
+    <div class="concept-inner">
+      <h2 id="plum-concept-title">Concept<br>Note</h2>
+      <p>This magazine ad of “Plum’s” sunscreen is a warm summer aesthetic using a diagonal layout on top of warm beach sand. At the bottom, there is the pastel blue Plum Rice Water and Niacinamide sunscreen bottle; moving upward to a beach umbrella, and peaking with a sun made entirely from the sunscreen cream itself. This visual arrangement instantly communicates total defense against sun.</p>
+      <p>By showcasing the sun in cream along with the protective umbrella, the imagery creatively removes the threat of UV damage while emphasizing on the smooth texture of the cream. The final composition is a fresh take on beach essentials that make daily sun care look completely effortless.</p>
+    </div>
+  </section>
+
+  <section class="gallery-block" aria-label="Plum sunscreen advertisement">
+    <div class="gallery-topline">
+      <a class="back-link" href="editorial-design.html">BACK TO EDITORIAL DESIGN <span class="circle">‹</span></a>
+    </div>
+    <div class="image-row plum-row">
+      <figure class="artwork">
+       <img src="assets/editorialad1.png" alt=""></figure>
+        <figure class="artwork">
+       <img src="assets/Editorialad2.jpg" alt=""></figure>
+        </div>
+  </section>
+
+  <section class="concept second" aria-labelledby="dove-concept-title">
+    <div class="concept-inner">
+      <h2 id="dove-concept-title">Concept<br>Note</h2>
+      <p>This magazine ad of “Dove” centers on a minimalist visual metaphor that replaces a flower blossom with the pink Dove Beauty Bar resting on top of a natural green rose stem. The composition draws an immediate link between the velvety texture of rose petals and the moisturized skin promised by Dove’s beauty bar. Eliminating visual clutter makes the image highly memorable. It silently communicates that true hydration allows your natural beauty to bloom. The result is a clean, elegant, soft aesthetic that delivers a powerful message of gentle care without relying on harsh chemicals.</p>
+    </div>
+  </section>
+
+  <section class="gallery-block" aria-label="Dove beauty bar advertisement">
+    <div class="image-row dove-row">
+      <figure class="artwork">
+       <img src="assets/Editorialad3.png" alt=""></figure>
+        <figure class="artwork">
+       <img src="assets/Editorialad4.png" alt=""></figure>
+        </div>
+    <div class="gallery-bottomline">
+      <a class="back-link" href="editorial-design.html">BACK TO EDITORIAL DESIGN <span class="circle">‹</span></a>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded artwork">
+    <button class="lightbox-close" type="button" aria-label="Close image">×</button>
+    <img src="" alt="">
+  </div>
+
+  <script>
+    // Reveal each artwork gently as it enters the viewport.
+    const artworkItems = document.querySelectorAll('.artwork');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      artworkItems.forEach((item) => observer.observe(item));
+    } else {
+      artworkItems.forEach((item) => item.classList.add('is-visible'));
+    }
+
+    // Click an artwork to view it larger; close with click, Escape or the close icon.
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = lightbox.querySelector('img');
+    const closeLightbox = () => {
+      lightbox.classList.remove('open');
+      lightboxImage.src = '';
+      document.body.style.overflow = '';
+    };
+    artworkItems.forEach((figure) => {
+      figure.addEventListener('click', () => {
+        const image = figure.querySelector('img');
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+      figure.setAttribute('tabindex', '0');
+      figure.setAttribute('role', 'button');
+      figure.setAttribute('aria-label', 'Open image larger');
+      figure.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          figure.click();
+        }
+      });
+    });
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox || event.target.classList.contains('lightbox-close')) closeLightbox();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+  </script>
+</body>
+</html>
